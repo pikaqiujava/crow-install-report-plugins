@@ -1,0 +1,58 @@
+global:
+  scrape_interval: 10s
+
+scrape_configs:
+  - job_name: 'pushgateway'
+    honor_labels: true
+    static_configs:
+      - targets: ['pushgateway:9091']
+        labels:
+          application: pushgateway
+  - job_name: 'nacos'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['{{customer}}-nacos.{{customer}}-internal.com:8080']
+        labels:
+          application: nacos
+  - job_name: 'gateway'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['{{customer}}-gateway.{{customer}}-internal.com:80']
+        labels:
+          application: gateway
+  - job_name: '{{customer}}'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['{{customer}}-user.{{customer}}-internal.com:8095']
+        labels:
+          application: {{customer}}-user
+      - targets: ['{{customer}}-feed.{{customer}}-internal.com:8091']
+        labels:
+          application: {{customer}}-feed
+      - targets: ['{{customer}}-auth.{{customer}}-internal.com:8094']
+        labels:
+          application: {{customer}}-auth
+      - targets: ['{{customer}}-settlement.{{customer}}-internal.com:8098']
+        labels:
+          application: {{customer}}-settlement
+      - targets: ['{{customer}}-transaction.{{customer}}-internal.com:8096']
+        labels:
+          application: {{customer}}-transaction
+      - targets: ['{{customer}}-integration.{{customer}}-internal.com:8099']
+        labels:
+          application: {{customer}}-integration
+      - targets: ['{{customer}}-graphql.{{customer}}-internal.com:8090']
+        labels:
+          application: {{customer}}-graphql
+      - targets: ['{{customer}}-feed-m8.{{customer}}-internal.com:8093']
+        labels:
+          application: {{customer}}-feed-m8
+      - targets: ['{{customer}}-feed-sportradar.{{customer}}-internal.com:8092']
+        labels:
+          application: {{customer}}-feed-sportradar
+      - targets: ['{{customer}}-game.{{customer}}-internal.com:8097']
+        labels:
+          application: {{customer}}-game
+      - targets: ['{{customer}}-data.{{customer}}-internal.com:8181']
+        labels:
+          application: {{customer}}-data

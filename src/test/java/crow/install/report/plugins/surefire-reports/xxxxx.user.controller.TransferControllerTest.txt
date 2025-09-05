@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: xxxxx.user.controller.TransferControllerTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 54.75 s -- in xxxxx.user.controller.TransferControllerTest
